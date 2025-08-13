@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Website</title>
+    <!-- Tailwind CSS CDN for modern, responsive utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS for direct media query demonstration -->
+    <style>
+        /* Define a custom font family for the entire page */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* --- Custom CSS Media Query Example --- */
+        /* This block of code applies ONLY when the screen width is 768 pixels or less. */
+        @media (max-width: 768px) {
+            /* On mobile, change the background color of the main body */
+            body {
+                background-color: #f1f5f9; /* A slightly lighter gray for mobile */
+            }
+            /* On mobile, make the main heading text a bit smaller */
+            .main-heading {
+                font-size: 1.5rem; /* Equivalent to text-2xl in Tailwind */
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <!-- The header will have a different layout on medium screens and larger -->
+    <header class="bg-indigo-600 text-white p-4 shadow-lg md:flex md:justify-between md:items-center">
+        <div class="flex items-center justify-between">
+            <h1 class="main-heading text-3xl font-bold text-white transition-colors duration-300">My Responsive Site</h1>
+            <button id="menu-btn" class="md:hidden p-2 rounded-md hover:bg-indigo-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <!-- The navigation menu will be hidden on mobile by default and shown on medium screens -->
+        <nav id="menu" class="hidden md:block">
+            <ul class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-6 mt-4 md:mt-0">
+                <li><a href="#" class="block hover:bg-indigo-500 rounded-md p-2 transition-colors duration-300">Home</a></li>
+                <li><a href="#" class="block hover:bg-indigo-500 rounded-md p-2 transition-colors duration-300">About</a></li>
+                <li><a href="#" class="block hover:bg-indigo-500 rounded-md p-2 transition-colors duration-300">Services</a></li>
+                <li><a href="#" class="block hover:bg-indigo-500 rounded-md p-2 transition-colors duration-300">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="container mx-auto p-4 md:p-8 flex-grow">
+        <!-- Flexbox container for content. It will be a column on mobile and a row on desktop -->
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Main article section -->
+            <section class="md:w-2/3 bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-semibold mb-4">Latest News</h2>
+                <article class="border-b-2 pb-4 mb-4 last:border-b-0">
+                    <h3 class="text-xl font-medium mb-2">The Importance of Responsive Design</h3>
+                    <p class="text-gray-600">In today's digital world, a website must be accessible on all devices. Responsive design ensures your content looks and functions great whether it's on a desktop, tablet, or smartphone.</p>
+                </article>
+                <article class="border-b-2 pb-4 mb-4 last:border-b-0">
+                    <h3 class="text-xl font-medium mb-2">CSS Media Queries in Action</h3>
+                    <p class="text-gray-600">Media queries are the cornerstone of responsive web development. They allow developers to apply different CSS styles based on device characteristics, such as screen width, height, and orientation.</p>
+                </article>
+            </section>
+
+            <!-- Sidebar section -->
+            <aside class="md:w-1/3 bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-semibold mb-4">Featured Links</h2>
+                <ul class="space-y-2">
+                    <li><a href="#" class="text-indigo-600 hover:text-indigo-800 transition-colors duration-300">Learn more about Tailwind CSS</a></li>
+                    <li><a href="#" class="text-indigo-600 hover:text-indigo-800 transition-colors duration-300">Introduction to Responsive Web Design</a></li>
+                    <li><a href="#" class="text-indigo-600 hover:text-indigo-800 transition-colors duration-300">Mobile-First Development</a></li>
+                </ul>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-800 text-white p-4 text-center mt-auto">
+        <p class="text-sm">&copy; 2024 Responsive Site. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Simple JavaScript to toggle the mobile menu
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>
